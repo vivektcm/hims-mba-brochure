@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harsha Institutions — MBA Brochure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --maroon:#7a1c1c;--maroon2:#8f2020;--maroon3:#a52626;
+      --gold:#c8920a;--gold2:#e0a820;--gold3:#f5c842;
+      --cream:#fdf5ec;--cream2:#f5ead8;--cream3:#ecdcc8;
+      --dark:#1a0a0a;--muted:#6b5050;--text:#2a1010;
+    }
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);max-width:960px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,0.12)}
+
+    /* ═══ COVER ═══ */
+    .cover{background:var(--maroon);display:grid;grid-template-columns:1fr 1fr;min-height:520px;overflow:hidden;position:relative}
+    .cover::before{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:var(--gold2);clip-path:ellipse(60% 100% at 30% 100%);opacity:0.2}
+    .cover-left{padding:2.8rem 2.5rem 2.8rem 3rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+    .cover-right{position:relative;overflow:hidden;background:var(--maroon2)}
+    .cover-right::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(to right,var(--maroon),transparent);z-index:1}
+
+    .hero-photo{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(90,15,15,0.45)}
+    .hp-ring{width:80px;height:80px;border-radius:50%;background:rgba(200,146,10,0.15);border:2px dashed rgba(200,146,10,0.5);display:flex;align-items:center;justify-content:center}
+    .hp-ring svg{width:36px;height:36px;fill:rgba(200,146,10,0.6)}
+    .hp-lbl{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.14em;text-transform:uppercase}
+
+    .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:1.8rem}
+    .brand-icon{width:48px;height:48px;border-radius:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(200,146,10,0.4);display:flex;align-items:center;justify-content:center}
+    .brand-icon svg{width:26px;height:26px;fill:var(--gold3)}
+    .brand-name{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.08em}
+    .brand-sub{font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:0.15em;text-transform:uppercase;margin-top:1px}
+
+    .cover h1{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:800;line-height:0.9;color:#fff;letter-spacing:-0.02em;margin-bottom:0.7rem}
+    .cover-tag{font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold3);margin-bottom:0.5rem}
+    .cover-sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,0.55);font-style:italic;margin-bottom:1.8rem}
+
+    .affil-row{display:flex;flex-direction:column;gap:8px;margin-bottom:1.6rem}
+    .affil-chip{display:flex;align-items:center;gap:8px}
+    .affil-label{font-size:8.5px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase}
+    .affil-val{background:var(--gold2);color:var(--dark);padding:3px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.06em}
+
+    .logo-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:1.2rem}
+    .logo-box{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:5px 10px;font-size:9.5px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:0.06em}
+    .logo-box.ibm{background:rgba(200,146,10,0.2);border-color:rgba(200,146,10,0.4);color:var(--gold3)}
+    .award-badge{background:var(--gold2);border-radius:8px;padding:6px 10px;text-align:center;font-size:8.5px;font-weight:700;color:var(--dark);line-height:1.35}
+
+    .years-badge{position:absolute;top:1.5rem;right:1.5rem;z-index:3;width:64px;height:64px;border-radius:50%;background:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid var(--gold3)}
+    .yb-num{font-size:1.4rem;font-weight:800;color:var(--dark);line-height:1}
+    .yb-txt{font-size:7px;font-weight:700;color:var(--dark);letter-spacing:0.05em;text-align:center;text-transform:uppercase;line-height:1.2}
+
+    /* ═══ GOLD BAND ═══ */
+    .band{background:var(--gold2);padding:9px 0;overflow:hidden}
+    .t-track{display:flex;animation:tick 32s linear infinite;white-space:nowrap}
+    .t-item{padding:0 2rem;font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--dark);display:flex;align-items:center;gap:1.2rem}
+    .t-dot{width:3px;height:3px;border-radius:50%;background:rgba(26,10,10,0.3)}
+    @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ═══ SECTION HELPERS ═══ */
+    .eyebrow{font-size:9.5px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--maroon);margin-bottom:0.5rem;display:flex;align-items:center;gap:10px}
+    .eyebrow::after{content:'';height:2px;width:24px;background:var(--gold2)}
+    .sh{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:var(--maroon);line-height:1.15;margin-bottom:0.9rem}
+    .body-t{font-size:12.5px;color:var(--muted);line-height:1.85;font-weight:300}
+
+    /* ═══ ABOUT ═══ */
+    .about{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
+    .about-l{padding:2.8rem 2.5rem 2.8rem 3rem;border-right:1px solid var(--cream3)}
+    .about-r{padding:2.8rem 3rem 2.8rem 2.5rem;background:var(--cream2);display:flex;flex-direction:column;gap:1.2rem}
+
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:1.4rem}
+    .why-item{background:#fff;border:1px solid var(--cream3);border-radius:8px;padding:10px 8px;text-align:center}
+    .why-icon{font-size:16px;margin-bottom:4px}
+    .why-label{font-size:9.5px;font-weight:500;color:var(--maroon);line-height:1.35}
+
+    .campus-ph{background:var(--cream3);border-radius:10px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1.5px dashed rgba(122,28,28,0.3)}
+    .campus-ph svg{width:28px;height:28px;fill:rgba(122,28,28,0.35)}
+    .campus-ph span{font-size:9px;color:rgba(122,28,28,0.4);letter-spacing:0.1em;text-transform:uppercase}
+    .photo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .photo-sm{background:var(--cream3);border-radius:8px;height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1.5px dashed rgba(122,28,28,0.25)}
+    .photo-sm svg{width:20px;height:20px;fill:rgba(122,28,28,0.32)}
+    .photo-sm span{font-size:8.5px;color:rgba(122,28,28,0.4);letter-spacing:0.08em;text-transform:uppercase}
+
+    /* ═══ MBA OVERVIEW ═══ */
+    .overview{background:var(--maroon);display:grid;grid-template-columns:1fr 1fr}
+    .ov-l{padding:2.8rem 2.5rem 2.8rem 3rem;border-right:1px solid rgba(255,255,255,0.08)}
+    .ov-r{padding:2.8rem 3rem 2.8rem 2.5rem}
+    .ov-l .sh,.ov-r .sh{color:#fff}
+    .ov-l .eyebrow,.ov-r .eyebrow{color:var(--gold3)}
+    .ov-l .eyebrow::after,.ov-r .eyebrow::after{background:var(--gold3)}
+
+    .spec-list{margin-top:0.8rem}
+    .spec-item{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,0.7);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);line-height:1.3}
+    .spec-item:last-child{border-bottom:none}
+    .spec-arrow{color:var(--gold2);font-size:10px;flex-shrink:0}
+
+    .highlight-list{margin-top:0.8rem}
+    .hl-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(255,255,255,0.65);padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);line-height:1.4}
+    .hl-item:last-child{border-bottom:none}
+    .hl-dot{width:5px;height:5px;border-radius:50%;background:var(--gold2);flex-shrink:0;margin-top:5px}
+
+    .duration-box{background:rgba(255,255,255,0.07);border:1px solid rgba(200,146,10,0.3);border-radius:8px;padding:12px 14px;margin-top:1.2rem}
+    .dur-row{display:flex;gap:1.5rem}
+    .dur-label{font-size:8.5px;color:rgba(255,255,255,0.38);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+    .dur-val{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold3);line-height:1}
+
+    .info-box{background:rgba(255,255,255,0.07);border:1px solid rgba(200,146,10,0.25);border-radius:8px;padding:12px 14px;margin-top:1.2rem}
+    .info-box-title{font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold3);margin-bottom:5px}
+    .info-box-body{font-size:12px;color:rgba(255,255,255,0.52);line-height:1.6}
+
+    /* ═══ FEE SECTION ═══ */
+    .fee{background:var(--dark);padding:2.8rem 3rem}
+    .fee .sh{color:#fff}
+    .fee .eyebrow{color:var(--gold3)}
+    .fee .eyebrow::after{background:var(--gold3)}
+    .fee-wrap{margin-top:1.6rem;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)}
+    .fee-head{display:grid;grid-template-columns:3fr 1.3fr 1.3fr 1.1fr;background:rgba(255,255,255,0.05);padding:10px 16px;gap:8px}
+    .fee-head span{font-size:8.5px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.32)}
+    .fee-row{display:grid;grid-template-columns:3fr 1.3fr 1.3fr 1.1fr;padding:16px 16px;gap:8px;border-top:1px solid rgba(255,255,255,0.04);align-items:center}
+    .fee-row:hover{background:rgba(255,255,255,0.02)}
+    .fee-prog{font-size:12px;font-weight:500;color:#e0d8cc;line-height:1.5}
+    .fee-prog span{display:block;font-size:10.5px;color:rgba(255,255,255,0.32);font-weight:300;margin-top:2px;line-height:1.5}
+    .fee-yr{font-size:11px;color:rgba(255,255,255,0.48);line-height:1.7}
+    .fee-total{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--gold2)}
+    .flagship{display:inline-block;margin-top:4px;background:rgba(200,146,10,0.15);border:1px solid rgba(200,146,10,0.3);border-radius:4px;padding:2px 8px;font-size:8.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold3)}
+
+    /* ═══ ELIGIBILITY ═══ */
+    .elig{display:grid;grid-template-columns:1fr 1fr;background:var(--cream2)}
+    .elig-l{padding:2.8rem 2.5rem 2.8rem 3rem;border-right:1px solid var(--cream3)}
+    .elig-r{padding:2.8rem 3rem 2.8rem 2.5rem}
+    .elig-item{display:flex;gap:10px;font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:11px;align-items:flex-start}
+    .elig-dot{width:5px;height:5px;border-radius:50%;background:var(--maroon);flex-shrink:0;margin-top:6px}
+    .affil-card{background:var(--maroon);border-radius:9px;padding:11px 14px;margin-bottom:8px}
+    .affil-t{font-size:12px;font-weight:500;color:var(--gold3);line-height:1.5}
+    .affil-s{font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px}
+
+    /* ═══ CERTIFICATIONS ═══ */
+    .cert{background:var(--maroon2);padding:2.8rem 3rem}
+    .cert .sh{color:#fff}
+    .cert .eyebrow{color:var(--gold3)}
+    .cert .eyebrow::after{background:var(--gold3)}
+    .cert-grid{display:flex;flex-wrap:wrap;gap:9px;margin-top:1.4rem}
+    .cert-tag{background:rgba(255,255,255,0.06);border:1px solid rgba(200,146,10,0.22);border-radius:7px;padding:7px 14px;font-size:11.5px;font-weight:500;color:#d8c8b8;display:flex;align-items:center;gap:7px}
+    .cert-dot{width:4px;height:4px;border-radius:50%;background:var(--gold2);flex-shrink:0}
+
+    /* ═══ PLACEMENT ═══ */
+    .placement{background:var(--cream);padding:2.8rem 3rem}
+    .partner-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.4rem}
+    .partner-tag{background:#fff;border:1px solid var(--cream3);border-radius:6px;padding:6px 14px;font-size:11px;font-weight:600;color:var(--maroon)}
+
+    /* ═══ FACULTY ═══ */
+    .faculty{background:var(--cream2);padding:2.8rem 3rem}
+    .fac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:1.6rem}
+    .fac-card{background:#fff;border:1px solid var(--cream3);border-radius:11px;overflow:hidden;transition:border-color 0.25s}
+    .fac-card:hover{border-color:rgba(122,28,28,0.3)}
+    .fac-photo{background:var(--cream2);height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-bottom:1px solid var(--cream3)}
+    .fac-photo svg{width:24px;height:24px;fill:rgba(122,28,28,0.32)}
+    .fac-photo span{font-size:8.5px;color:rgba(122,28,28,0.38);letter-spacing:0.08em;text-transform:uppercase}
+    .fac-info{padding:0.9rem}
+    .fac-name{font-size:12.5px;font-weight:600;color:var(--maroon);margin-bottom:2px}
+    .fac-role{font-size:10.5px;color:var(--muted);line-height:1.5}
+
+    /* ═══ FOOTER ═══ */
+    .footer{background:var(--maroon);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;padding:2.4rem 3rem}
+    .f-brand{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff}
+    .f-brand span{color:var(--gold2)}
+    .f-sub{font-size:10.5px;color:rgba(255,255,255,0.32);margin-top:3px;line-height:1.65}
+    .f-col-h{font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:0.7rem}
+    .f-line{font-size:11.5px;color:rgba(255,255,255,0.38);line-height:1.9}
+    .f-line a{color:var(--gold3);text-decoration:none}
+    .cta-btn{display:inline-flex;align-items:center;gap:7px;background:var(--gold2);color:var(--dark);padding:10px 22px;border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border:none;margin-top:1.2rem;font-family:'DM Sans',sans-serif;text-decoration:none}
+    .cta-btn:hover{background:var(--gold3)}
+    .footer-base{background:rgba(0,0,0,0.3);padding:0.8rem 3rem;display:flex;justify-content:space-between;align-items:center}
+    .copy{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:0.06em}
+
+    @media print{
+      body{max-width:100%;box-shadow:none}
+      .band .t-track{animation:none}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+  <div class="cover-left">
+    <div>
+      <div class="brand-top">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">HARSHA INSTITUTIONS</div>
+          <div class="brand-sub">Est. 2003 · Nelamangala, Bengaluru</div>
+        </div>
+      </div>
+      <div class="cover-tag">Master of Business Administration</div>
+      <h1>MBA</h1>
+      <div class="cover-sub">A Smarter Step Toward Success</div>
+      <div class="affil-row">
+        <div class="affil-chip">
+          <div class="affil-label">Affiliated to</div>
+          <div class="affil-val">BANGALORE UNIVERSITY</div>
+        </div>
+        <div class="affil-chip">
+          <div class="affil-label">Approved by</div>
+          <div class="affil-val">AICTE &amp; MHRD, NEW DELHI</div>
+        </div>
+      </div>
+      <div class="logo-strip">
+        <div class="logo-box">GOVT. KARNATAKA</div>
+        <div class="logo-box">AICTE</div>
+        <div class="logo-box ibm">IN ASSOCIATION WITH IBM</div>
+        <div class="award-badge">
+          <div>THE TIMES</div>
+          <div>OF INDIA</div>
+          <div style="font-size:7px;margin-top:1px">1st Emerging B-School</div>
+          <div style="font-size:7px">South India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="years-badge">
+      <div class="yb-num">24</div>
+      <div class="yb-txt">Years of<br>Excellence</div>
+    </div>
+    <div class="hero-photo">
+      <div class="hp-ring">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div class="hp-lbl">Student / Campus Photo</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GOLD BAND ═══ -->
+<div class="band">
+  <div class="t-track">
+    <div class="t-item">Finance &amp; Banking<div class="t-dot"></div></div>
+    <div class="t-item">Marketing Management<div class="t-dot"></div></div>
+    <div class="t-item">Human Resources<div class="t-dot"></div></div>
+    <div class="t-item">Business Analytics<div class="t-dot"></div></div>
+    <div class="t-item">Startups &amp; SMEs<div class="t-dot"></div></div>
+    <div class="t-item">Healthcare Management<div class="t-dot"></div></div>
+    <div class="t-item">Logistics &amp; SCM<div class="t-dot"></div></div>
+    <div class="t-item">IBM Predictive Analytics<div class="t-dot"></div></div>
+    <div class="t-item">Finance &amp; Banking<div class="t-dot"></div></div>
+    <div class="t-item">Marketing Management<div class="t-dot"></div></div>
+    <div class="t-item">Human Resources<div class="t-dot"></div></div>
+    <div class="t-item">Business Analytics<div class="t-dot"></div></div>
+    <div class="t-item">Startups &amp; SMEs<div class="t-dot"></div></div>
+    <div class="t-item">Healthcare Management<div class="t-dot"></div></div>
+    <div class="t-item">Logistics &amp; SCM<div class="t-dot"></div></div>
+    <div class="t-item">IBM Predictive Analytics<div class="t-dot"></div></div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div class="about">
+  <div class="about-l">
+    <div class="eyebrow">About Us</div>
+    <div class="sh">Molding young minds for leadership</div>
+    <div class="body-t">Harsha Institutions was established in 2003 by Srinivasa Charitable Trust. Located in Bengaluru with a spacious 25+ acre campus and world-class infrastructure, Harsha has grown to establish institutes across Medical, Paramedical, Nursing, Pharmacy, Physiotherapy, and Management Studies.</div>
+    <div class="body-t" style="margin-top:0.7rem">Our vision: <em>"Molding young minds for leadership, excellency, compassionate care and turning out intellectually enlightened, morally upright, emotionally balanced and socially committed professionals."</em></div>
+    <div style="margin-top:1.4rem">
+      <div class="eyebrow">Why Us?</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-icon">🌿</div><div class="why-label">25+ Acres Lush Green Campus</div></div>
+      <div class="why-item"><div class="why-icon">🔬</div><div class="why-label">Well-Equipped Laboratories</div></div>
+      <div class="why-item"><div class="why-icon">🎓</div><div class="why-label">High Quality Teaching</div></div>
+      <div class="why-item"><div class="why-icon">💼</div><div class="why-label">Excellent Placement Records</div></div>
+      <div class="why-item"><div class="why-icon">🏫</div><div class="why-label">Spacious Class Rooms</div></div>
+      <div class="why-item"><div class="why-icon">⚽</div><div class="why-label">Sports &amp; Arts Clubs</div></div>
+      <div class="why-item"><div class="why-icon">📚</div><div class="why-label">State of the Art Library</div></div>
+      <div class="why-item"><div class="why-icon">🚌</div><div class="why-label">Transportation Facility</div></div>
+      <div class="why-item"><div class="why-icon">🍽️</div><div class="why-label">Hygienic &amp; Healthy Canteen</div></div>
+      <div class="why-item"><div class="why-icon">🏆</div><div class="why-label">Value Added Programmes</div></div>
+      <div class="why-item"><div class="why-icon">✈️</div><div class="why-label">International Trip</div></div>
+      <div class="why-item"><div class="why-icon">🏭</div><div class="why-label">Industrial Visit</div></div>
+    </div>
+  </div>
+  <div class="about-r">
+    <div class="campus-ph">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Campus Building</span>
+    </div>
+    <div class="photo-row">
+      <div class="photo-sm">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        <span>Students</span>
+      </div>
+      <div class="photo-sm">
+        <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 12.5L3.5 11l8.5-4.5 8.5 4.5L12 15.5z"/></svg>
+        <span>Classrooms</span>
+      </div>
+      <div class="photo-sm">
+        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4z"/></svg>
+        <span>Transport</span>
+      </div>
+      <div class="photo-sm">
+        <svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>
+        <span>Campus Life</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MBA OVERVIEW ═══ -->
+<div class="overview">
+  <div class="ov-l">
+    <div class="eyebrow">MBA Specialisations</div>
+    <div class="sh">Eight domains. One degree.</div>
+    <div class="spec-list">
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Human Resource</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Finance</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Marketing</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Startups &amp; SMEs</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Business Analytics</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Healthcare Management</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Banking Finance &amp; Insurance</div>
+      <div class="spec-item"><span class="spec-arrow">&#9658;</span>Logistics &amp; Supply Chain Management</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">International Immersion Programme</div>
+      <div class="info-box-body">International Study Tour available as part of the Flagship Programme — offering global industry exposure and cross-cultural management experience.</div>
+    </div>
+  </div>
+  <div class="ov-r">
+    <div class="eyebrow">Programme Highlights</div>
+    <div class="sh">Built for industry readiness</div>
+    <div class="duration-box">
+      <div class="dur-row">
+        <div>
+          <div class="dur-label">Duration</div>
+          <div class="dur-val">2 Years</div>
+        </div>
+        <div>
+          <div class="dur-label">Eligibility</div>
+          <div class="dur-val" style="font-size:1rem;margin-top:4px">Degree in any stream</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-list">
+      <div class="hl-item"><div class="hl-dot"></div>Dual Specialisation</div>
+      <div class="hl-item"><div class="hl-dot"></div>Industry Oriented Certifications</div>
+      <div class="hl-item"><div class="hl-dot"></div>Analytics-Focused MBA</div>
+      <div class="hl-item"><div class="hl-dot"></div>Internships Every Semester</div>
+      <div class="hl-item"><div class="hl-dot"></div>Mentorship Program</div>
+      <div class="hl-item"><div class="hl-dot"></div>Outbound Training</div>
+      <div class="hl-item"><div class="hl-dot"></div>Corporate Talk Series</div>
+      <div class="hl-item"><div class="hl-dot"></div>100% Placement Support</div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">IBM Certified Value Added Programs</div>
+      <div class="info-box-body">&#9658; Predictive Analytics &nbsp;&nbsp; &#9658; Data Science</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FEE STRUCTURE ═══ -->
+<div class="fee">
+  <div class="eyebrow">Course Fee Structure</div>
+  <div class="sh">MBA Programme Options</div>
+  <div class="fee-wrap">
+    <div class="fee-head">
+      <span>Programme / Course Name</span>
+      <span>1st Year</span>
+      <span>2nd Year</span>
+      <span>Total Fee</span>
+    </div>
+    <div class="fee-row">
+      <div class="fee-prog">
+        MBA (Master of Business Administration)
+        <span>+ IBM Certification in Predictive Analytics &amp; Data Science</span>
+      </div>
+      <div class="fee-yr">1st Sem – ₹1,32,500<br>2nd Sem – ₹1,32,500</div>
+      <div class="fee-yr">3rd Sem – ₹1,15,000<br>4th Sem – ₹1,15,000</div>
+      <div class="fee-total">₹4,95,000</div>
+    </div>
+    <div class="fee-row">
+      <div class="fee-prog">
+        MBA (Master of Business Administration)
+        <span>+ IBM Certification in Predictive Analytics &amp; Data Science + International Study Tour</span>
+        <div class="flagship">Flagship Programme</div>
+      </div>
+      <div class="fee-yr">1st Sem – ₹1,60,000<br>2nd Sem – ₹1,60,000</div>
+      <div class="fee-yr">3rd Sem – ₹1,25,000<br>4th Sem – ₹1,25,000</div>
+      <div class="fee-total">₹5,70,000</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ELIGIBILITY ═══ -->
+<div class="elig">
+  <div class="elig-l">
+    <div class="eyebrow">Eligibility</div>
+    <div class="sh" style="font-size:1.5rem">Who should apply?</div>
+    <div style="margin-top:1rem">
+      <div class="elig-item"><div class="elig-dot"></div>Bachelor's degree in any discipline from a recognised university</div>
+      <div class="elig-item"><div class="elig-dot"></div>Minimum 50% aggregate marks (45% for SC/ST candidates)</div>
+      <div class="elig-item"><div class="elig-dot"></div>Valid CAT / MAT / CMAT / KMAT / PGCET score</div>
+      <div class="elig-item"><div class="elig-dot"></div>Shortlisted candidates invited for Group Discussion &amp; Personal Interview</div>
+      <div class="elig-item"><div class="elig-dot"></div>Work experience preferred but not mandatory</div>
+      <div class="elig-item"><div class="elig-dot"></div>Further academic pathways: Ph.D., CFA, PMP, CPA</div>
+    </div>
+  </div>
+  <div class="elig-r">
+    <div class="eyebrow">Affiliation &amp; Recognition</div>
+    <div class="sh" style="font-size:1.5rem">Accredited &amp; trusted</div>
+    <div style="margin-top:1rem">
+      <div class="affil-card"><div class="affil-t">Recognised by Government of Karnataka</div><div class="affil-s">State Government Approved Institution</div></div>
+      <div class="affil-card"><div class="affil-t">Affiliated to Bangalore University (BU)</div><div class="affil-s">Degrees conferred by Bangalore University</div></div>
+      <div class="affil-card"><div class="affil-t">Approved by AICTE &amp; MHRD, New Delhi</div><div class="affil-s">All India Council for Technical Education</div></div>
+      <div class="affil-card"><div class="affil-t">Times of India — 1st Emerging B-School, South India</div><div class="affil-s">Nationally recognised B-School award</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CERTIFICATIONS ═══ -->
+<div class="cert">
+  <div class="eyebrow">Value-Added Certifications</div>
+  <div class="sh">12 industry certifications included</div>
+  <div class="body-t" style="color:rgba(255,255,255,0.42)">Bridging classroom learning and industry requirements — HIMS offers 12 certification programmes to sharpen every graduate's professional skill set.</div>
+  <div class="cert-grid">
+    <div class="cert-tag"><div class="cert-dot"></div>Tally Prime with GST</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Microsoft Office Suite</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Ethical Hacking</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Machine Learning</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Python Programming</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Full Stack Development</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Graphic Designing</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Data Viz with Tableau</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Business Analytics – Power BI</div>
+    <div class="cert-tag"><div class="cert-dot"></div>Digital Marketing</div>
+    <div class="cert-tag"><div class="cert-dot"></div>360° Financial Modelling</div>
+    <div class="cert-tag"><div class="cert-dot"></div>SAP – FICO / MM / SD / PP</div>
+  </div>
+</div>
+
+<!-- ═══ PLACEMENT PARTNERS ═══ -->
+<div class="placement">
+  <div class="eyebrow">Placement Partners</div>
+  <div class="sh">100% Placement Support</div>
+  <div class="body-t">Our dedicated Placement Cell connects MBA graduates with India's top companies across Finance, Technology, Healthcare, FMCG, Logistics, and Consulting. Every student graduates with placement support, mock interview training, and alumni mentorship.</div>
+  <div class="partner-grid">
+    <div class="partner-tag">HSBC</div>
+    <div class="partner-tag">Infosys</div>
+    <div class="partner-tag">HP</div>
+    <div class="partner-tag">Capgemini</div>
+    <div class="partner-tag">Decathlon</div>
+    <div class="partner-tag">SAP</div>
+    <div class="partner-tag">Accenture</div>
+    <div class="partner-tag">Amazon</div>
+    <div class="partner-tag">BOSCH</div>
+    <div class="partner-tag">Cognizant</div>
+    <div class="partner-tag">J.P. Morgan</div>
+    <div class="partner-tag">Panasonic</div>
+    <div class="partner-tag">Mahindra</div>
+    <div class="partner-tag">Tech Mahindra</div>
+    <div class="partner-tag">HCL</div>
+    <div class="partner-tag">Samsung</div>
+    <div class="partner-tag">TCS</div>
+    <div class="partner-tag">Wipro</div>
+    <div class="partner-tag">KPMG</div>
+    <div class="partner-tag">Malabar Hospitals</div>
+    <div class="partner-tag">Manipal Hospitals</div>
+    <div class="partner-tag">Yashoda Hospitals</div>
+    <div class="partner-tag">Sparsh Hospital</div>
+    <div class="partner-tag">Ramaiah Memorial Hospital</div>
+    <div class="partner-tag">Suguna Hospital</div>
+    <div class="partner-tag">N-S-D-C</div>
+    <div class="partner-tag">Thiagrow</div>
+    <div class="partner-tag">+ Many More</div>
+  </div>
+</div>
+
+<!-- ═══ FACULTY ═══ -->
+<div class="faculty">
+  <div class="eyebrow">Our Faculty</div>
+  <div class="sh">Learn from experienced mentors</div>
+  <div class="fac-grid">
+    <div class="fac-card">
+      <div class="fac-photo"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Photo</span></div>
+      <div class="fac-info"><div class="fac-name">Principal / Director</div><div class="fac-role">Harsha Institute of Management Studies</div></div>
+    </div>
+    <div class="fac-card">
+      <div class="fac-photo"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Photo</span></div>
+      <div class="fac-info"><div class="fac-name">Head of Finance</div><div class="fac-role">Department of Finance &amp; Banking</div></div>
+    </div>
+    <div class="fac-card">
+      <div class="fac-photo"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Photo</span></div>
+      <div class="fac-info"><div class="fac-name">Head of Marketing</div><div class="fac-role">Department of Marketing &amp; Strategy</div></div>
+    </div>
+    <div class="fac-card">
+      <div class="fac-photo"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Photo</span></div>
+      <div class="fac-info"><div class="fac-name">IBM Analytics Lead</div><div class="fac-role">Data Science &amp; Business Analytics</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div>
+    <div class="f-brand">Harsha <span>Institutions</span></div>
+    <div class="f-sub">Institute of Management Studies<br>Nelamangala, Bengaluru, Karnataka<br>www.harshainstitutions.com · www.hips.ac.in</div>
+    <a class="cta-btn" href="mailto:admissions@harshainstitutions.com">Apply Now ↗</a>
+  </div>
+  <div>
+    <div class="f-col-h">Phase I</div>
+    <div class="f-line">No. 193/4, Harsha Hospital Campus<br>Sondekoppa Circle, NH 4<br>Nelamangala, Bengaluru – 562 123</div>
+    <div class="f-line" style="margin-top:0.8rem"><a href="tel:+919606945415">+91 96069 45415</a></div>
+    <div class="f-line"><a href="mailto:admissions@harshainstitutions.com">admissions@harshainstitutions.com</a></div>
+  </div>
+  <div>
+    <div class="f-col-h">Phase II</div>
+    <div class="f-line">No. 129/47/1 to 7<br>Varadanayakanahalli Village<br>Jakkanahalli Post, Nelamangala<br>Bengaluru – 562 123</div>
+    <div class="f-line" style="margin-top:0.8rem"><a href="http://www.harshainstitutions.com">www.harshainstitutions.com</a></div>
+    <div class="f-line"><a href="http://www.hips.ac.in">www.hips.ac.in</a></div>
+  </div>
+</div>
+<div class="footer-base">
+  <div class="copy">© 2026 Harsha Institutions · All Rights Reserved · Est. 2003 by Srinivasa Charitable Trust</div>
+  <div class="copy">MBA · Bengaluru – 562 123 · Karnataka, India</div>
+</div>
+
+</body>
+</html>
